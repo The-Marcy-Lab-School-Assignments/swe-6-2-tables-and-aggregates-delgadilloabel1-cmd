@@ -33,6 +33,10 @@
 -- Step 1: Create the database
 -- ============================================================
 
+CREATE DATABASE gym_schedule_db;
+
+
+
 
 
 -- ============================================================
@@ -40,7 +44,29 @@
 -- ============================================================
 
 
+CREATE TABLE classes (
+    id SERIAL PRIMARY KEY,
+    class_name VARCHAR(100) NOT NULL,
+    instructor VARCHAR(100) NOT NULL,
+    day_of_week VARCHAR(20) NOT NULL,
+    capacity INTEGER NOT NULL,
+    enrolled INTEGER DEFAULT 0,
+    difficulty VARCHAR(20),
+    UNIQUE(class_name, instructor, day_of_week)
+);
+
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+
+INSERT INTO classes (class_name, instructor, day_of_week, capacity, enrolled, difficulty)
+VALUES
+('Yoga Flow', 'Sarah Lee', 'Monday', 20, 18, 'Beginner'),
+('HIIT Blast', 'Mike Johnson', 'Tuesday', 25, 25, 'Advanced'),
+('Spin Class', 'Emily Davis', 'Wednesday', 15, 12, 'Intermediate'),
+('Pilates Core', 'John Smith', 'Thursday', 18, 15, 'Beginner'),
+('Boxing Basics', 'Chris Brown', 'Friday', 20, 20, 'Intermediate'),
+('Zumba Dance', 'Laura Martinez', 'Saturday', 30, 28, 'Beginner'),
+('Strength Training', 'David Wilson', 'Sunday', 22, 19, 'Advanced'),
+('CrossFit', 'Mike Johnson', 'Monday', 20, 20, 'Advanced');
